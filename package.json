@@ -1,5 +1,5 @@
 {
-  "name": "music-player",
+  "name": "offline-music-player-app",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "scripts": {
@@ -48,7 +48,6 @@
     "jsmediatags": "^3.9.7",
     "music-metadata-browser": "^2.5.11",
     "nativewind": "^4.1.23",
-
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "react-native": "0.79.6",
