@@ -1,9 +1,68 @@
-# 🎵 Music Player App
+# Offline Music Player
 
-A modern, offline-capable **Music Player App** built with **Expo**, **React Native**, and **Zustand**.  
-Enjoy your favorite songs with synced lyrics, manage playlists, and edit lyrics — all in one beautifully designed mobile experience.
+What it is: an Android-first music player (Expo / React Native) for songs stored on the phone, with playlists, favorites, lock-screen controls and synced lyrics.
 
 ![photo_2025-11-13_13-49-59](https://github.com/user-attachments/assets/4a8f8363-4798-46e7-a7b6-6b5c510debeb)
+
+## Purpose
+
+Play your own music files without a streaming service or internet: scan the phone's library, build playlists, edit song info and lyrics, and control playback from the notification and lock screen. Lyrics can be fetched once from LRCLIB and then stay on the device.
+
+## Status
+
+Active. Not published to a store.
+
+- Authorship needs checking. The code looks like it comes from the open-source project [itsOwn3r/rn-music-player](https://github.com/itsOwn3r/rn-music-player): the README links to it, the Android package id is `com.own3r.player`, and the whole app arrived in one first commit. There is no LICENSE file here. Check the original license and give credit before showing this as your own work.
+- Features listed below are from the code and the original README; not re-tested in this check.
+- Needs a development build (it uses `react-native-track-player`, a native module). It does not run in Expo Go.
+- The `reset-project` script points to `scripts/reset-project.js`, which does not exist.
+- No tests, no lockfile (use npm), no CI.
+
+## Stack
+
+Expo SDK 53, React Native 0.79, Expo Router, TypeScript, react-native-track-player, Zustand (persisted with AsyncStorage), expo-sqlite, expo-media-library, NativeWind, sonner-native, Biome. Lyrics: LRCLIB public API (no key).
+
+## Folder structure
+
+```
+app/                Expo Router screens: tabs (songs, artists, favorites, playlists, profile),
+                    Playing, Queue, album, edit, info, lyrics (edit, sync), settings, modals
+components/         player controls, floating player, lists, buttons
+tools/              library scan, metadata, lyrics fetch/parse, downloads (SAF), sqlite db, Zustand stores
+service.ts          track-player background service (lock screen and notification controls)
+hooks/ constants/   player background hook, i18n, tokens, layouts
+app.json, eas.json  Expo and EAS build config
+```
+
+## Prerequisites
+
+- Node.js 18+ (20 LTS recommended) and npm.
+- Android Studio with the Android SDK and an emulator, or a real Android phone with USB debugging. (iOS needs a Mac with Xcode; the app is built and tested for Android.)
+- JDK 17 (for Gradle builds).
+- Optional: an Expo account and `eas-cli` for cloud builds (`eas.json` has development, preview and production profiles).
+
+## Setup and run
+
+```bash
+git clone https://github.com/zonaetmunna/offline-music-player-app.git
+cd offline-music-player-app
+npm install
+npm run android          # expo run:android: builds the dev client and installs it
+npm start                # later runs: start Metro for the installed dev client
+```
+
+Allow the media / audio permission on first start so it can read your songs. Full steps: [docs/how-to-run.md](docs/how-to-run.md).
+
+## Environment variables
+
+None.
+
+## Lint
+
+```bash
+npm run lint             # expo lint
+npm run biome:check      # Biome check
+```
 
 ---
 
@@ -175,3 +234,7 @@ cd android
 
 
 
+
+## Docs
+
+- [docs/how-to-run.md](docs/how-to-run.md): full run and build steps, troubleshooting
