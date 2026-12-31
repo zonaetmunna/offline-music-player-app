@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Resources looked up by name at runtime, so release resource shrinking
+  cannot see they are used. audio_service loads the notification icon from
+  the string "drawable/ic_stat_ondule" (lib/app/bootstrap.dart); without
+  this file the release APK drops it and crashes on the first play.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_ondule" />
