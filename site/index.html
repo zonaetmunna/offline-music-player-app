@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ondule: an offline music player for Android</title>
+  <meta name="description" content="Ondule plays the songs already on your Android phone. Playlists, favourites and synced lyrics. Works offline, no account, no tracking.">
+  <meta name="theme-color" content="#15111b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="hero">
+    <nav class="topbar" aria-label="Page">
+      <a class="brand" href="#top" aria-label="Ondule home">
+        <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5c2.5-2 5-2 7.5 0s5 2 7.5 0c1-.8 2-1.1 3-1"/><path d="M3 12.5c2.5-1.8 5-1.8 7.5 0s5 1.8 7.5 0c1-.7 2-1 3-.9"/><path d="M3 17.5c2.5-1.6 5-1.6 7.5 0s5 1.6 7.5 0c1-.6 2-.9 3-.8"/></svg>
+        Ondule
+      </a>
+      <ul>
+        <li><a href="#screens">Screens</a></li>
+        <li><a href="#install">Install</a></li>
+        <li><a href="#privacy">Privacy</a></li>
+      </ul>
+    </nav>
+
+    <div class="hero-inner" id="top">
+      <div class="hero-copy">
+        <h1 class="wordmark">Ondule</h1>
+        <p class="pitch">Your music, on your phone, without the internet.</p>
+        <p class="lede">A music player for the songs you already own. It reads your phone’s library, keeps your playlists, and scrolls the lyrics along with the song.</p>
+
+        <div class="download" data-state="loading">
+          <a class="btn-download" id="download" href="#install" aria-describedby="release-meta">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+            <span id="download-label">Download APK</span>
+          </a>
+          <p class="release-meta" id="release-meta" aria-live="polite">Checking the latest version…</p>
+        </div>
+
+        <!-- QR CODE SPOT: generate qr.svg pointing at PAGE_URL (site/release.js)
+             and save it as site/qr.svg. Shown on wide screens only. -->
+        <figure class="qr" id="qr" hidden>
+          <img src="qr.svg" width="112" height="112" alt="QR code that opens this page on your phone">
+          <figcaption>On a computer? Scan this with your phone to download there.</figcaption>
+        </figure>
+      </div>
+
+      <div class="hero-phone">
+        <figure class="phone phone-hero">
+          <img src="screens/now-playing.webp" width="1080" height="2340" alt="Ondule’s Now Playing screen with large artwork and playback controls" loading="eager">
+          <figcaption class="phone-missing">Now Playing</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <svg class="tide" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path class="t1" pathLength="1" d="M0 70 C 180 20, 360 20, 540 70 S 900 120, 1080 70 S 1350 20, 1440 50"/>
+      <path class="t2" pathLength="1" d="M0 120 C 180 75, 360 75, 540 120 S 900 165, 1080 120 S 1350 75, 1440 100"/>
+      <path class="t3" pathLength="1" d="M0 170 C 180 130, 360 130, 540 170 S 900 210, 1080 170 S 1350 130, 1440 150"/>
+    </svg>
+  </header>
+
+  <main id="main">
+    <section class="screens" id="screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">Four screens you will use every day</h2>
+      <ul class="gallery">
+        <li>
+          <figure class="phone">
+            <img src="screens/library.webp" width="1080" height="2340" alt="Library: songs, albums and artists with search and sorting" loading="lazy">
+            <figcaption class="phone-missing">Library</figcaption>
+          </figure>
+          <p><strong>Library.</strong> Songs, albums and artists from your phone, with search that ignores accents.</p>
+        </li>
+        <li>
+          <figure class="phone">
+            <img src="screens/now-playing.webp" width="1080" height="2340" alt="Now Playing: artwork, a wave-shaped seek bar and controls" loading="lazy">
+            <figcaption class="phone-missing">Now Playing</figcaption>
+          </figure>
+          <p><strong>Now Playing.</strong> Colours taken from the album art, a seek bar that ripples while music plays.</p>
+        </li>
+        <li>
+          <figure class="phone">
+            <img src="screens/lyrics.webp" width="1080" height="2340" alt="Lyrics: the current line highlighted, earlier lines faded" loading="lazy">
+            <figcaption class="phone-missing">Lyrics</figcaption>
+          </figure>
+          <p><strong>Lyrics.</strong> The line being sung lights up. Tap any line to jump there.</p>
+        </li>
+        <li>
+          <figure class="phone">
+            <img src="screens/playlists.webp" width="1080" height="2340" alt="Collections: favourites and your playlists" loading="lazy">
+            <figcaption class="phone-missing">Playlists</figcaption>
+          </figure>
+          <p><strong>Playlists.</strong> Favourites in one tap. Playlists you can rename and reorder by dragging.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <dl>
+        <div><dt>Plays in the background</dt><dd>Controls in the notification, on the lock screen and on Bluetooth headphones. Pauses when you unplug.</dd></div>
+        <div><dt>Picks up where you left off</dt><dd>The queue, the song and the exact second are back when you open the app again.</dd></div>
+        <div><dt>A queue you control</dt><dd>Play next, add to the end, drag to reorder, swipe away. Shuffle and repeat one or all.</dd></div>
+        <div><dt>Synced lyrics</dt><dd>Reads a .lrc file next to the song or lyrics inside the file. If there are none, you can look them up once on LRCLIB.</dd></div>
+        <div><dt>Playlists and favourites</dt><dd>Stored in a small database on the phone. Nothing to sign in to.</dd></div>
+        <div><dt>Light, dark or automatic</dt><dd>Follows your phone, or pick one. Large tap targets and screen-reader labels throughout.</dd></div>
+      </dl>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <div class="install-inner">
+        <h2 id="install-title">Install in a minute</h2>
+        <p class="install-note">Ondule isn’t on the Play Store, so Android will ask you to allow the install once.</p>
+        <ol class="steps">
+          <li><span>Tap <strong>Download APK</strong> on your phone. The file is about <span data-field="sizeShort">20 MB</span>.</span></li>
+          <li><span>Open the downloaded file from the notification or your Downloads folder.</span></li>
+          <li><span>If Android warns about unknown apps, tap <strong>Settings</strong>, allow your browser to install apps, then go back.</span></li>
+          <li><span>Tap <strong>Install</strong>, then <strong>Open</strong>.</span></li>
+          <li><span>Allow access to music when Ondule asks. Your songs appear straight away.</span></li>
+        </ol>
+        <p class="install-req">Needs Android <span data-field="minAndroid">7.0</span> or newer.</p>
+      </div>
+    </section>
+
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy, plainly</h2>
+      <p>Ondule works offline. There is no account, no ads and no tracking. Your music, playlists and settings never leave your phone.</p>
+      <p>The one exception is lyrics: when you tap <em>Find lyrics online</em>, the app sends that song’s title, artist, album and length to <a href="https://lrclib.net">LRCLIB</a>, a free public lyrics database, and saves the answer on your phone so it never asks twice.</p>
+    </section>
+
+    <section class="checksum" aria-labelledby="checksum-title">
+      <h2 id="checksum-title">Check the download</h2>
+      <p>Compare this SHA-256 fingerprint with the file you downloaded. If they differ, delete the file and download it again.</p>
+      <div class="hash">
+        <code id="sha256">Available once the first release is published.</code>
+        <button type="button" class="copy" data-copy="sha256" disabled>Copy</button>
+      </div>
+      <div class="commands">
+        <div>
+          <h3>macOS or Linux</h3>
+          <div class="cmd"><code id="cmd-unix">shasum -a 256 ondule.apk</code><button type="button" class="copy" data-copy="cmd-unix">Copy</button></div>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <div class="cmd"><code id="cmd-win">certutil -hashfile ondule.apk SHA256</code><button type="button" class="copy" data-copy="cmd-win">Copy</button></div>
+        </div>
+      </div>
+      <p class="published" id="published"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Ondule is free and open source. <a href="https://github.com/zonaetmunna/offline-music-player-app">Read the code on GitHub</a>.</p>
+    <p class="small">Lyrics lookups by <a href="https://lrclib.net">LRCLIB</a>. Typefaces: Fraunces and DM Sans (SIL Open Font License).</p>
+  </footer>
+</body>
+</html>

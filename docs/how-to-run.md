@@ -1,63 +1,61 @@
-# How to run
+# How to run Ondule
 
-Last checked: 28 Dec 2026 (by reading the code; not run)
+## What you need
 
-This app uses native modules (`react-native-track-player`), so it needs a development build. Expo Go will not work.
+- Flutter, stable channel (3.50 or newer). Check with `flutter --version`.
+- Android SDK with a platform and build tools (Android Studio installs these), and JDK 17.
+- An Android emulator, or an Android phone running 7.0 or newer with USB debugging on.
 
-## 1. Tools
+Run `flutter doctor` and fix anything it marks for Android.
 
-- Node.js 18+ (20 LTS recommended) and npm
-- JDK 17
-- Android Studio: Android SDK, platform tools, and an emulator (or a real phone with USB debugging on)
-- Check: `adb devices` shows your phone or emulator
-
-## 2. Install
+## First run
 
 ```bash
 git clone https://github.com/zonaetmunna/offline-music-player-app.git
 cd offline-music-player-app
-npm install
+git checkout v2
+flutter pub get
+flutter devices          # your emulator or phone should be listed
+flutter run
 ```
 
-No `.env` is needed.
+The first build downloads Gradle and Android dependencies and can take several minutes.
 
-## 3. First run (build the dev client)
+## Getting music onto the device
+
+**Emulator**: drag MP3, M4A, FLAC or OGG files onto the emulator window. They are copied to the Downloads folder. Or use `adb push song.mp3 /sdcard/Music/`.
+
+**Phone**: copy files into the Music or Download folder over USB, or download them on the phone.
+
+Then open Ondule, allow access to music, and if the songs are not there yet go to **Settings → Rescan library**.
+
+To try synced lyrics without the internet, put a `.lrc` file with the same name next to a song (for example `Harbour Lights.mp3` and `Harbour Lights.lrc`). On Android 13+ the system may hide `.lrc` files from apps; embedded lyrics and the LRCLIB lookup work everywhere.
+
+## Checks
 
 ```bash
-npm run android
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+flutter test
 ```
 
-This runs `expo run:android`: it creates the `android/` folder, builds a debug app, installs it, and starts Metro. The first build takes several minutes.
-
-## 4. Later runs
+## Debug and release builds
 
 ```bash
-npm start            # expo start --dev-client
+flutter build apk --debug      # build/app/outputs/flutter-apk/app-debug.apk
+flutter build apk --release    # debug-signed unless the signing variables are set
 ```
 
-Open the installed app on the phone or emulator. It connects to Metro.
+Release signing reads `ANDROID_KEYSTORE_FILE`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` from the environment (see `android/app/build.gradle.kts`). Never commit a keystore; `.gitignore` excludes `*.jks`, `*.keystore` and `key.properties`.
 
-## 5. Put music on the device
+## Download page
 
-- Emulator: drag MP3 files onto the emulator window, or `adb push song.mp3 /sdcard/Music/`.
-- Phone: copy files into the Music or Download folder.
-- Allow the media permission when the app asks.
-
-## 6. Build an APK
-
-Debug APK:
+The marketing and download page is static. To preview it:
 
 ```bash
-npx expo prebuild
-cd android && ./gradlew assembleDebug
-# android/app/build/outputs/apk/debug/app-debug.apk
+cd site
+python3 -m http.server 8000
+# open http://localhost:8000
 ```
 
-Release APK: see "Production Build (Release APK)" in the README (signing key steps). Or use EAS: `npx eas-cli build -p android --profile preview`.
-
-## Troubleshooting
-
-- "TrackPlayer is not a function" or a red screen about a native module: you opened it in Expo Go. Use the dev build from step 3.
-- `SDK location not found`: set `ANDROID_HOME` (for example `export ANDROID_HOME=$HOME/Android/Sdk`).
-- No songs show up: the media permission was denied. Allow it in Android settings > Apps > Music Player > Permissions.
-- Lyrics not found: LRCLIB has no entry for that artist and title. Add lyrics by hand in the lyrics editor.
+Without a published release it shows "Download coming soon". Set the two constants in `site/release.js` once the Blob store and page URL exist, and add a `qr.svg` that points at the page URL.
