@@ -4,4 +4,4 @@
 export const LATEST_JSON_URL = 'https://qpfviswcxvqmoicc.public.blob.vercel-storage.com/latest.json';
 
 /** Public URL of this page. The desktop QR code (qr.svg) must point here. */
-export const PAGE_URL = 'https://REPLACE_PAGE_URL/';
+export const PAGE_URL = 'https://offline-music-player-app-zonaetmunna.vercel.app/';

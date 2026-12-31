@@ -2,15 +2,17 @@
 
 Ondule is an offline music player for Android. It plays the songs already saved on your phone: no streaming service, no account, no internet needed. It has playlists, favourites, a queue you can reorder, background playback with lock-screen controls, and synced lyrics that scroll with the song.
 
+**Download:** [offline-music-player-app-zonaetmunna.vercel.app](https://offline-music-player-app-zonaetmunna.vercel.app/), a signed APK for Android 7.0 and newer. How the APK and the page are built and hosted: [docs/deployment.md](docs/deployment.md).
+
 ## Where this came from (v1 and v2)
 
 - **v1.0.0** (git tag) is an Expo / React Native app that was based on someone else's open-source project, [itsOwn3r/rn-music-player](https://github.com/itsOwn3r/rn-music-player). It is kept in the history for reference and credit only.
-- **v2** (this branch) is a from-scratch rewrite in Flutter. Nothing was copied or ported from v1: not the code, structure, names, strings or design. The original README was read only to understand the feature scope (local library, playlists, lock-screen controls, LRCLIB lyrics). The name, visual identity, architecture and every line of code here are new.
+- **v2** (`main` and the `v2` branch) is a from-scratch rewrite in Flutter. Nothing was copied or ported from v1: not the code, structure, names, strings or design. The original README was read only to understand the feature scope (local library, playlists, lock-screen controls, LRCLIB lyrics). The name, visual identity, architecture and every line of code here are new.
 
 | Version | What it is |
 | --- | --- |
 | `v1.0.0` (tag) | Expo / React Native app from another author, kept for reference |
-| `v2` (branch) | Ondule: original Flutter rewrite (this code) |
+| `main`, `v2` (branch) | Ondule: original Flutter rewrite (this code) |
 
 ## Features
 
